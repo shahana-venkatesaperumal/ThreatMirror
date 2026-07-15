@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Analysis - ThreatMirror</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>🛡 ThreatMirror</h1>
+    <p>Threat Analysis Dashboard</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Dashboard</a>
+    <a href="/threat-analysis">Threat Analysis</a>
+    <a href="/ai-engine">AI Engine</a>
+    <a href="/incident-report">Incident Report</a>
+    <a href="/aws-status">AWS Status</a>
+</nav>
+
+<section class="panel">
+
+<h2>🚨 Threat Analysis</h2>
+
+<p><strong>Attack Type:</strong> {{ data.attack_type }}</p>
+
+<p><strong>Threat Level:</strong> {{ data.threat_level }}</p>
+
+<p><strong>Risk Score:</strong> {{ data.risk_score }}</p>
+
+<p><strong>Status:</strong> {{ data.incident_status }}</p>
+
+</section>
+
+<section class="dashboard-grid">
+
+<div class="panel">
+
+<h2>🤖 AI Defense Recommendation</h2>
+
+<p>
+<strong>Prediction :</strong><br>
+{{ data.ai_prediction }}
+</p>
+
+<p>
+<strong>Severity :</strong><br>
+{{ data.severity }}
+</p>
+
+<p>
+<strong>Confidence :</strong><br>
+{{ data.confidence }}
+</p>
+
+<p>
+<strong>Recommended Action :</strong><br>
+{{ data.ai_action }}
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>📜 Attack Replay Timeline</h2>
+
+<ul class="timeline">
+
+{% for log in data.logs %}
+<li>{{ log }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>🚨 Recent Security Alerts</h2>
+
+<ul>
+
+{% for log in data.logs %}
+<li>{{ log }}</li>
+{% endfor %}
+
+</ul>
+
+</section>
+
+<section class="graph-panel">
+
+<h2>📈 Threat Activity Graph</h2>
+
+<img src="{{ url_for('static', filename='threat_graph.png') }}" width="100%">
+
+</section>
+
+<footer class="footer">
+
+<p>
+
+© 2026 ThreatMirror |
+Threat Analysis Module
+
+</p>
+
+</footer>
+
+</body>
+</html>

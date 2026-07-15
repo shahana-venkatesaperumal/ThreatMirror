@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ThreatMirror Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta http-equiv="refresh" content="10">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <h1>🛡 ThreatMirror</h1>
+
+    <p>AI-Assisted Attack Replay & Defense Recommendation System for AWS</p>
+
+</header>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="navbar">
+
+    <a href="/">🏠 Dashboard</a>
+
+    <a href="/threat-analysis">🔍 Threat Analysis</a>
+
+    <a href="/ai-engine">🤖 AI Engine</a>
+
+    <a href="/incident-report">📄 Incident Report</a>
+
+    <a href="/aws-status">☁ AWS Status</a>
+
+</nav>
+
+<!-- ================= DASHBOARD OVERVIEW ================= -->
+
+<section class="cards">
+
+    <div class="card">
+
+        <h2>🟢 Server Status</h2>
+
+        <p>{{ data.server_status }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🚨 Threat Level</h2>
+
+        <p>{{ data.threat_level }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>💻 Instance</h2>
+
+        <p>{{ data.instance_name }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌍 Region</h2>
+
+        <p>{{ data.region }}</p>
+
+    </div>
+
+</section>
+
+<!-- ================= QUICK OVERVIEW ================= -->
+
+<section class="panel">
+
+    <h2>📋 Quick Overview</h2>
+
+    <table class="status-table">
+
+        <tr>
+            <th>Selected Attack</th>
+            <td>{{ data.selected_attack }}</td>
+        </tr>
+
+        <tr>
+            <th>Threat Level</th>
+            <td>{{ data.threat_level }}</td>
+        </tr>
+
+        <tr>
+            <th>Risk Score</th>
+            <td>{{ data.risk_score }}</td>
+        </tr>
+
+        <tr>
+            <th>Incident Status</th>
+            <td>{{ data.incident_status }}</td>
+        </tr>
+
+        <tr>
+            <th>Source IP</th>
+            <td>{{ data.source_ip }}</td>
+        </tr>
+
+        <tr>
+            <th>Security Score</th>
+            <td>{{ data.security_score }}</td>
+        </tr>
+
+        <tr>
+            <th>Recommendation</th>
+            <td>{{ data.recommendation }}</td>
+        </tr>
+
+        <tr>
+            <th>Action Taken</th>
+            <td>{{ data.action_taken }}</td>
+        </tr>
+
+    </table>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <hr>
+
+    <p>
+        © 2026 ThreatMirror |
+        AI-Assisted Attack Replay & Defense Recommendation System for AWS
+    </p>
+
+    <p>
+        Developed for Internship Project | Real-Time Threat Detection & AI-Based Defense
+    </p>
+
+</footer>
+
+</body>
+
+</html>

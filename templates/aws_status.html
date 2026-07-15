@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Status - ThreatMirror</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>🛡 ThreatMirror</h1>
+    <p>AWS Cloud Security Status</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Dashboard</a>
+    <a href="/threat-analysis">Threat Analysis</a>
+    <a href="/ai-engine">AI Engine</a>
+    <a href="/incident-report">Incident Report</a>
+    <a href="/aws-status">AWS Status</a>
+</nav>
+
+<section class="panel">
+
+<h2>☁️ AWS Resource Status</h2>
+
+<table class="status-table">
+
+<tr>
+    <th>Service</th>
+    <th>Status</th>
+</tr>
+
+{% for service, status in data.aws.items() %}
+<tr>
+    <td>{{ service }}</td>
+    <td>{{ status }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</section>
+
+<section class="dashboard-grid">
+
+<div class="panel">
+
+<h2>📊 Security Overview</h2>
+
+<p><strong>Server Status:</strong> {{ data.server_status }}</p>
+
+<p><strong>Region:</strong> {{ data.region }}</p>
+
+<p><strong>Instance:</strong> {{ data.instance_name }}</p>
+
+<p><strong>Operating System:</strong> {{ data.os }}</p>
+
+<p><strong>Web Server:</strong> {{ data.web_server }}</p>
+
+</div>
+
+<div class="panel">
+
+<h2>🚨 Current Risk Score</h2>
+
+<h1 style="font-size:70px;color:#ff4444;">
+{{ data.risk_score }}
+</h1>
+
+<p>Overall Cloud Security Risk</p>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>🛡 Security Recommendation</h2>
+
+<p>{{ data.recommendation }}</p>
+
+</section>
+
+<footer class="footer">
+
+<p>
+© 2026 ThreatMirror | AWS Cloud Security Module
+</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engine - ThreatMirror</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>🛡 ThreatMirror</h1>
+    <p>AI Security Analysis Engine</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Dashboard</a>
+    <a href="/threat-analysis">Threat Analysis</a>
+    <a href="/ai-engine">AI Engine</a>
+    <a href="/incident-report">Incident Report</a>
+    <a href="/aws-status">AWS Status</a>
+</nav>
+
+<section class="panel">
+
+<h2>🤖 AI Security Engine</h2>
+
+<p><strong>Selected Attack:</strong> {{ data.selected_attack }}</p>
+
+<p><strong>Prediction:</strong> {{ data.ai_prediction }}</p>
+
+<p><strong>Severity:</strong> {{ data.severity }}</p>
+
+<p><strong>Confidence:</strong> {{ data.confidence }}</p>
+
+<p><strong>Priority:</strong> {{ data.priority }}</p>
+
+<p><strong>Security Score:</strong> {{ data.security_score }}</p>
+
+</section>
+
+<section class="dashboard-grid">
+
+<div class="panel">
+
+<h2>🛡 Recommended Action</h2>
+
+<p>{{ data.ai_action }}</p>
+
+</div>
+
+<div class="panel">
+
+<h2>🎯 MITRE ATT&CK Mapping</h2>
+
+<p>{{ data.mitre }}</p>
+
+</div>
+
+</section>
+
+<section class="dashboard-grid">
+
+<div class="panel">
+
+<h2>🔍 Detection Method</h2>
+
+<p>{{ data.detection }}</p>
+
+</div>
+
+<div class="panel">
+
+<h2>⏱ Response Time</h2>
+
+<p>{{ data.response_time }}</p>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>📝 Analyst Note</h2>
+
+<p>{{ data.analyst_note }}</p>
+
+</section>
+
+<footer class="footer">
+
+<p>
+© 2026 ThreatMirror | AI Engine Module
+</p>
+
+</footer>
+
+</body>
+</html>

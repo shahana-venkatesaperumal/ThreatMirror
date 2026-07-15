@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Report - ThreatMirror</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>🛡 ThreatMirror</h1>
+    <p>Incident Report Dashboard</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Dashboard</a>
+    <a href="/threat-analysis">Threat Analysis</a>
+    <a href="/ai-engine">AI Engine</a>
+    <a href="/incident-report">Incident Report</a>
+    <a href="/aws-status">AWS Status</a>
+</nav>
+
+<section class="panel">
+
+<h2>📄 Incident Report</h2>
+
+<table class="status-table">
+
+<tr>
+<th>Attack Type</th>
+<td>{{ data.attack_type }}</td>
+</tr>
+
+<tr>
+<th>Threat Level</th>
+<td>{{ data.threat_level }}</td>
+</tr>
+
+<tr>
+<th>Risk Score</th>
+<td>{{ data.risk_score }}</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>{{ data.incident_status }}</td>
+</tr>
+
+<tr>
+<th>Priority</th>
+<td>{{ data.priority }}</td>
+</tr>
+
+<tr>
+<th>Recommendation</th>
+<td>{{ data.recommendation }}</td>
+</tr>
+
+</table>
+
+</section>
+
+<section class="panel">
+
+<h2>📜 Recent Incident History</h2>
+
+<table class="status-table">
+
+<tr>
+    <th>ID</th>
+    <th>Attack</th>
+    <th>Threat</th>
+    <th>Risk</th>
+    <th>Status</th>
+</tr>
+
+{% for incident in data.recent_incidents %}
+<tr>
+    <td>{{ incident[0] }}</td>
+    <td>{{ incident[1] }}</td>
+    <td>{{ incident[2] }}</td>
+    <td>{{ incident[3] }}</td>
+    <td>{{ incident[5] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</section>
+
+<section class="panel">
+
+<h2>📥 Download Report</h2>
+
+<form action="/download-report" method="POST">
+
+<input type="hidden" name="attack" value="{{ data.selected_attack }}">
+
+<button type="submit">
+Download PDF Report
+</button>
+
+</form>
+
+</section>
+
+<footer class="footer">
+
+<p>
+© 2026 ThreatMirror | Incident Report Module
+</p>
+
+</footer>
+
+</body>
+</html>

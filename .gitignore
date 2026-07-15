@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+logs/
+reports/
+logs.txt
+.env
+*.pem
+*.key
+
