@@ -13,12 +13,14 @@ sys.path.append(
 )
 
 from models.incident_logger import log_incident
+from scripts.send_email import send_email
 
 SSH_LOG = "/var/log/auth.log"
 WEB_LOG = "/var/log/apache2/access.log"
 
 processed = set()
-
+last_email_sent = {}
+EMAIL_COOLDOWN = 300  # 300 seconds = 5 minutes
 
 def print_alert(attack, ip, level, score):
     print("\n" + "=" * 60)
@@ -33,6 +35,8 @@ def print_alert(attack, ip, level, score):
 
 
 def save_incident(attack, level, score, recommendation, status, ip):
+
+    # Save incident to database
     log_incident(
         attack,
         level,
@@ -43,6 +47,23 @@ def save_incident(attack, level, score, recommendation, status, ip):
         "Monitoring"
     )
 
+    current_time = time.time()
+
+    # Send email only if cooldown has expired
+    if (
+        ip not in last_email_sent
+        or current_time - last_email_sent[ip] > EMAIL_COOLDOWN
+    ):
+
+        send_email(
+            attack,
+            level,
+            score,
+            ip,
+            recommendation
+        )
+
+        last_email_sent[ip] = current_time
 
 def monitor_ssh(line):
 
