@@ -6,9 +6,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-EMAIL_ADDRESS = os.getenv("EMAIL_ADDRESS")
-EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
-EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER")
+EMAIL_ADDRESS = os.getenv("shahana170206@gmail.com")
+EMAIL_PASSWORD = os.getenv("vgkf hyvf wmeb akjz")
+EMAIL_RECEIVER = os.getenv("shahiteju1704@gmail.co")
 
 
 def send_email(attack_type, threat_level, risk_score, source_ip, recommendation):
